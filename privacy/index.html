@@ -20,7 +20,7 @@
 
     <section id="ja" lang="ja">
       <h2>日本語版</h2>
-      <p class="sub">最終更新日: 2026年11月5日</p>
+      <p class="sub">最終更新日: 2026年12月15日</p>
       <p>youtublur（以下「本拡張機能」）は、YouTube の動画サムネイルなどをぼかすブラウザ拡張機能です。このポリシーは、本拡張機能と、アンインストール後に開くアンケートページで扱う情報を説明します。</p>
 
       <h3>1. 本拡張機能が扱う情報</h3>
@@ -32,18 +32,19 @@
 
       <h3>2. アンインストール時のアンケート</h3>
       <ul>
-        <li>本拡張機能をアンインストールすると、ブラウザが任意のアンケートページ（<a href="https://youtublur.github.io/uninstall/">https://youtublur.github.io/uninstall/</a> 、GitHub Pages で配信）を開きます。このとき URL に本拡張機能のバージョンと表示言語が含まれます。
+        <li>本拡張機能をアンインストールすると、ブラウザが任意のアンケートページ（<a href="https://youtublur.github.io/uninstall/">https://youtublur.github.io/uninstall/</a> 、GitHub Pages で配信）を開きます。このとき URL に本拡張機能のバージョンと表示言語、および拡張の状態（現在の埋め方：ブラー・単色のどちらか、直近のシアターモードで余白を埋められたか、本拡張機能自身の未処理エラーの有無）が含まれます。これらの状態はお使いのブラウザ内（chrome.storage.local など）に保存した値を URL に載せるだけで、常時送信はしません。
           <ul>
-            <li>Firefox で「技術データ・操作データ」の送信を許可していない場合は、バージョンと表示言語を含めません。</li>
+            <li>Firefox で「技術データ・操作データ」の送信を許可していない場合は、バージョン・表示言語・拡張の状態を含めません。</li>
           </ul>
         </li>
-        <li>ポップアップの「動かない・おかしいときは」リンクをクリックした場合に限り、同じアンケートページを新しいタブで開きます。このとき URL に本拡張機能のバージョン、ブラウザの種類、表示言語、理由の初期値（動かなかった）が含まれます。クリックしなければ開かず、何も送信されません。</li>
+        <li>ポップアップの「動かない・おかしいときは」リンクをクリックした場合に限り、同じアンケートページを新しいタブで開きます。このとき URL に本拡張機能のバージョン、ブラウザの種類、表示言語、理由の初期値（動かなかった）、上記の拡張の状態が含まれます。クリックしなければ開かず、何も送信されません。</li>
         <li>アンケートに回答して送信した場合に限り、次の情報が Google フォーム（Google LLC が提供）に送られます。
           <ul>
             <li>アンインストールの理由（選択肢）</li>
             <li>自由記述のコメント（任意、最大1000文字）</li>
             <li>本拡張機能のバージョン</li>
             <li>表示言語</li>
+            <li>拡張の状態（現在の埋め方、直近のシアターモードでの余白の判定結果、未処理エラーの有無。URL に含まれていた場合のみ）</li>
           </ul>
         </li>
         <li>回答しなければ何も送信されません。アンケートページは外部スクリプト・Cookie・トラッキングを使いません。連続送信を防ぐため、送信した時刻だけをそのページの localStorage（お使いのブラウザ内）に保存します。</li>
@@ -72,7 +73,7 @@
 
     <section id="en" lang="en">
       <h2>English</h2>
-      <p class="sub">Last updated: November 5, 2026</p>
+      <p class="sub">Last updated: December 15, 2026</p>
       <p>youtublur ("the extension") is a browser extension that blurs YouTube thumbnails and similar content. This policy explains what information the extension and its post-uninstall survey page handle.</p>
 
       <h3>1. The extension</h3>
@@ -84,18 +85,19 @@
 
       <h3>2. Uninstall survey</h3>
       <ul>
-        <li>When you uninstall the extension, the browser opens an optional survey page (<a href="https://youtublur.github.io/uninstall/">https://youtublur.github.io/uninstall/</a>, hosted on GitHub Pages). The URL includes the extension version and display language.
+        <li>When you uninstall the extension, the browser opens an optional survey page (<a href="https://youtublur.github.io/uninstall/">https://youtublur.github.io/uninstall/</a>, hosted on GitHub Pages). The URL includes the extension version, the display language, and the extension's state (the current fill, either blur or solid color; whether the margins could be filled in the most recent theater-mode session; and whether the extension itself hit an unhandled error). These state values are kept in your browser (chrome.storage.local, etc.) and are only placed in this URL; they are never sent continuously.
           <ul>
-            <li>In Firefox, if you have not allowed "technical and interaction data", the version and language are not included.</li>
+            <li>In Firefox, if you have not allowed "technical and interaction data", the version, language and state are not included.</li>
           </ul>
         </li>
-        <li>Only when you click the "Not working or something's off?" link in the popup, the same survey page opens in a new tab. The URL then includes the extension version, browser type, display language, and a preset reason ("It didn't work"). If you do not click, it does not open and nothing is sent.</li>
+        <li>Only when you click the "Not working or something's off?" link in the popup, the same survey page opens in a new tab. The URL then includes the extension version, browser type, display language, a preset reason ("It didn't work"), and the extension state described above. If you do not click, it does not open and nothing is sent.</li>
         <li>Only if you fill in and submit the survey, the following is sent to Google Forms (provided by Google LLC):
           <ul>
             <li>the reason for uninstalling (a choice)</li>
             <li>an optional comment (up to 1,000 characters)</li>
             <li>the extension version</li>
             <li>the display language</li>
+            <li>the extension state (current fill, margin-fill result in the latest theater-mode session, whether an unhandled error occurred), only if it was included in the URL</li>
           </ul>
         </li>
         <li>If you do not submit, nothing is sent. The survey page uses no external scripts, cookies, or tracking; it only stores the time of your last submission in that page's localStorage (in your browser) to prevent repeated submissions.</li>

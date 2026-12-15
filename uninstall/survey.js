@@ -10,7 +10,10 @@
     comment: 'entry.2058122616',
     version: 'entry.1160209855',
     lang: 'entry.61505378',
-    browser: null
+    browser: 'entry.1203484783',
+    mode: 'entry.1846305684',
+    detected: 'entry.2081654713',
+    error: 'entry.79965165'
   };
   var MAX_COMMENT = 1000;
   var MAX_VERSION = 32;
@@ -18,6 +21,9 @@
   var REASONS = ['broken', 'slow', 'look', 'not_needed', 'switched', 'other'];
   var BROKEN_CHIPS = ['margins_not_filled', 'black_screen', 'settings_not_saved', 'layout_broken'];
   var BROWSERS = ['chrome', 'firefox', 'edge', 'opera', 'other'];
+  var MODES = ['blur', 'color', 'off'];
+  var DETECTED = ['applied', 'not_detected', 'never'];
+  var ERRORS = ['0', '1'];
   // Anti-abuse. A visitor who sends within MIN_FILL_MS of the page showing, fills the hidden
   // honeypot, or already sent within COOLDOWN_MS from this browser gets the normal thank-you
   // but nothing is posted (so a bot learns nothing).
@@ -272,6 +278,18 @@
     return resolveFromList(new URLSearchParams(search || '').get('browser'), BROWSERS);
   }
 
+  function resolveMode(search) {
+    return resolveFromList(new URLSearchParams(search || '').get('mode'), MODES);
+  }
+
+  function resolveDetected(search) {
+    return resolveFromList(new URLSearchParams(search || '').get('detected'), DETECTED);
+  }
+
+  function resolveError(search) {
+    return resolveFromList(new URLSearchParams(search || '').get('error'), ERRORS);
+  }
+
   function chipTag(picked) {
     var chosen = BROKEN_CHIPS.filter(function (slug) {
       return picked.indexOf(slug) !== -1;
@@ -292,7 +310,9 @@
     body.set(FIELDS.comment, String(answer.comment || '').slice(0, MAX_COMMENT));
     body.set(FIELDS.version, answer.version || '');
     body.set(FIELDS.lang, answer.lang);
-    if (FIELDS.browser && answer.browser) body.set(FIELDS.browser, answer.browser);
+    ['browser', 'mode', 'detected', 'error'].forEach(function (key) {
+      if (answer[key]) body.set(FIELDS[key], answer[key]);
+    });
     return body;
   }
 
@@ -329,6 +349,11 @@
     var t = STRINGS[lang];
     var version = sanitizeVersion(new URLSearchParams(location.search).get('v'));
     var browserKind = resolveBrowser(location.search);
+    var snapshot = {
+      mode: resolveMode(location.search),
+      detected: resolveDetected(location.search),
+      error: resolveError(location.search)
+    };
     var presetReason = resolveReason(location.search);
     var $ = function (id) { return document.getElementById(id); };
 
@@ -399,7 +424,10 @@
         comment: commentFor(checked.value, $('detail').value, pickedChips),
         version: version,
         lang: lang,
-        browser: browserKind
+        browser: browserKind,
+        mode: snapshot.mode,
+        detected: snapshot.detected,
+        error: snapshot.error
       });
       // no-cors: the response is opaque, so a resolved fetch is the best signal we get.
       // Show the thanks either way; a failed send must not trap the visitor on the form.
@@ -411,6 +439,6 @@
     init();
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { normalizeLang: normalizeLang, resolveLang: resolveLang, buildBody: buildBody, detailFor: detailFor, resolveReason: resolveReason, resolveBrowser: resolveBrowser, chipTag: chipTag, commentFor: commentFor, REASONS: REASONS, BROKEN_CHIPS: BROKEN_CHIPS, skipReason: skipReason, MIN_FILL_MS: MIN_FILL_MS, COOLDOWN_MS: COOLDOWN_MS, sanitizeVersion: sanitizeVersion, STRINGS: STRINGS, SUPPORTED: SUPPORTED };
+    module.exports = { normalizeLang: normalizeLang, resolveLang: resolveLang, buildBody: buildBody, detailFor: detailFor, resolveReason: resolveReason, resolveBrowser: resolveBrowser, resolveMode: resolveMode, resolveDetected: resolveDetected, resolveError: resolveError, chipTag: chipTag, commentFor: commentFor, REASONS: REASONS, BROKEN_CHIPS: BROKEN_CHIPS, skipReason: skipReason, MIN_FILL_MS: MIN_FILL_MS, COOLDOWN_MS: COOLDOWN_MS, sanitizeVersion: sanitizeVersion, STRINGS: STRINGS, SUPPORTED: SUPPORTED };
   }
 })();
