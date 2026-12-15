@@ -12,9 +12,9 @@
 <meta property="og:url" content="https://youtublur.github.io/">
 <meta property="og:title" content="youtublur — Ambient Light for YouTube | Fill Theater Mode Margins">
 <meta property="og:description" content="youtublur fills the empty margins of YouTube's theater mode with a soft blur or a color you choose. Under 100 KB, no data sent, no GPU required.">
-<meta property="og:image" content="https://youtublur.github.io/images/hero-blur.png">
-<meta property="og:image:width" content="2560">
-<meta property="og:image:height" content="1323">
+<meta property="og:image" content="https://youtublur.github.io/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="620">
 <meta property="og:image:alt" content="YouTube theater mode with a soft blur of the video filling the empty margins beside the player">
 <meta name="twitter:card" content="summary_large_image">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
@@ -37,9 +37,33 @@
   .hero{text-align:center; padding:56px 0 40px;}
   .hero h1{font-size:44px; line-height:1.15; font-weight:800;}
   .hero h1 .grad{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
-  .hero p{color:var(--muted); font-size:18px; max-width:640px; margin:18px auto 28px;}
+  .hero>p{color:var(--muted); font-size:18px; max-width:640px; margin:18px auto 28px;}
   .shot{width:100%; height:auto; border-radius:14px; border:1px solid var(--border); display:block;}
   .card .shot{border:0; border-radius:0;}
+  .demo{text-align:left;}
+  .demo-frame{position:relative; border:1px solid var(--border); border-radius:14px; overflow:hidden; background:#000;}
+  .demo-frame img{display:block; width:100%; height:auto;}
+  .demo-ui{display:none;}
+  .demo.on .demo-ui{display:block;}
+  .demo.on .demo-frame{user-select:none; touch-action:pan-y; cursor:ew-resize;}
+  .demo.on .demo-frame img{pointer-events:none;}
+  .demo-before{position:absolute; inset:0; pointer-events:none;}
+  .demo-before .mask{position:absolute; top:6.58%; bottom:13.30%; background:#000;}
+  .demo-before .mask.l{left:0; width:12.77%;}
+  .demo-before .mask.r{right:0; width:13.67%;}
+  .demo-handle{position:absolute; top:0; bottom:0; width:44px; margin-left:-22px; z-index:3; outline:none;}
+  .demo-handle::before{content:""; position:absolute; top:0; bottom:0; left:50%; width:2px; margin-left:-1px; background:#fff; box-shadow:0 0 12px rgba(0,0,0,.6);}
+  .demo-handle::after{content:"‹ ›"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:#fff; color:#111; font-size:13px; font-weight:700; padding:5px 9px; border-radius:999px; white-space:nowrap;}
+  .demo-handle:focus-visible::after{box-shadow:0 0 0 3px var(--amber);}
+  .demo-tag{position:absolute; top:10px; font-size:11px; font-weight:700; letter-spacing:.08em; padding:4px 9px; border-radius:6px; background:rgba(0,0,0,.55); color:#fff; z-index:3; pointer-events:none;}
+  .demo-tag.off{left:10px;}
+  .demo-tag.on{right:10px;}
+  .demo-modes{margin-top:14px; gap:8px; justify-content:center;}
+  .demo.on .demo-modes{display:flex;}
+  .demo-modes button{font:inherit; font-size:13.5px; padding:8px 18px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer;}
+  .demo-modes button[aria-pressed="true"]{background:linear-gradient(120deg,var(--amber),var(--rose)); color:#16110a; border-color:transparent; font-weight:600;}
+  .demo-modes button:focus-visible{outline:2px solid var(--amber); outline-offset:2px;}
+  .demo-note{text-align:center; color:var(--muted); font-size:12.5px; margin:10px 0 0; max-width:none;}
   .hero .cta-row{display:flex; gap:12px; justify-content:center; margin-bottom:36px; flex-wrap:wrap;}
   .stats{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin:34px 0 6px;}
   .stat{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 22px; min-width:180px; text-align:center;}
@@ -68,8 +92,8 @@
 
   @keyframes rise{from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:none;}}
   @keyframes gradShift{0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;}}
-  .hero h1, .hero p, .hero .cta-row, .hero .shot{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;}
-  .hero p{animation-delay:.12s;} .hero .cta-row{animation-delay:.24s;} .hero .shot{animation-delay:.36s;}
+  .hero h1, .hero>p, .hero .cta-row, .hero .demo{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;}
+  .hero>p{animation-delay:.12s;} .hero .cta-row{animation-delay:.24s;} .hero .demo{animation-delay:.36s;}
   .hero h1 .grad{background-size:200% 100%; animation:gradShift 7s ease-in-out infinite;}
   .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);}
   .reveal.in{opacity:1; transform:none;}
@@ -96,7 +120,19 @@
     <div class="cta-row">
       <a class="btn" href="https://chromewebstore.google.com/detail/youtublur/npkiobfoclnkmobjhgadnjepceofjenj">Add to Chrome — it's free</a>
     </div>
-    <img class="shot" src="images/hero-blur.png" alt="YouTube theater mode with a soft blur of the video filling the empty margins on both sides of the player" width="2560" height="1323">
+    <div class="demo" id="demo">
+      <div class="demo-frame" id="demoFrame">
+        <img id="demoImg" class="shot" src="images/hero-blur.webp" alt="YouTube theater mode with a soft blur of the video filling the empty margins on both sides of the player" width="1200" height="620">
+        <div class="demo-ui demo-before" id="demoBefore"><div class="mask l"></div><div class="mask r"></div></div>
+        <span class="demo-ui demo-tag off">OFF</span><span class="demo-ui demo-tag on">youtublur</span>
+        <div class="demo-ui demo-handle" id="demoHandle" role="slider" tabindex="0" aria-label="Compare without and with youtublur" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% youtublur off"></div>
+      </div>
+      <div class="demo-ui demo-modes" role="group" aria-label="Demo mode">
+        <button type="button" data-mode="blur" aria-pressed="true">Blur</button>
+        <button type="button" data-mode="solid" aria-pressed="false">Solid color</button>
+      </div>
+      <p class="demo-ui demo-note">Try it: drag the handle. Simulated with real captures — no extension needed.</p>
+    </div>
     <div class="stats reveal">
       <div class="stat"><div class="num">Under 100 KB</div><div class="lbl">total extension size</div></div>
       <div class="stat"><div class="num">0</div><div class="lbl">data sent, ever</div></div>
@@ -122,19 +158,19 @@
     <p>Blur or solid color, light or dark popup theme, per your taste. Everything is adjustable from the toolbar popup, and keyboard shortcuts toggle it without reaching for the mouse.</p>
     <div class="grid">
       <div class="card reveal">
-        <img class="shot" src="images/popup.jpg" alt="The youtublur popup in its dark and light themes, with Blur selected and a blur strength slider" width="2560" height="1324" loading="lazy">
+        <img class="shot" src="images/popup.webp" alt="The youtublur popup in its dark and light themes, with Blur selected and a blur strength slider" width="960" height="496" loading="lazy">
         <div class="body"><h3>Popup, both themes</h3><p>Settings live one click away, in light and dark.</p></div>
       </div>
       <div class="card reveal">
-        <img class="shot" src="images/solid-color.png" alt="YouTube theater mode with the empty margins filled with a solid light gray" width="2560" height="1323" loading="lazy">
+        <img class="shot" src="images/solid-color.webp" alt="YouTube theater mode with the empty margins filled with a solid light gray" width="1200" height="620" loading="lazy">
         <div class="body"><h3>Or fill it with a color</h3><p>Prefer calm over glow? Fill the margins with a color you choose.</p></div>
       </div>
       <div class="card reveal">
-        <img class="shot" src="images/settings.jpg" alt="The youtublur popup in Solid mode with margin color presets and a custom color picker" width="2560" height="1324" loading="lazy">
+        <img class="shot" src="images/settings.webp" alt="The youtublur popup in Solid mode with margin color presets and a custom color picker" width="960" height="496" loading="lazy">
         <div class="body"><h3>Lightweight &amp; private</h3><p>Under 100 KB total. No account, no tracking, no data sent.</p></div>
       </div>
       <div class="card reveal">
-        <img class="shot" src="images/shortcuts.jpg" alt="The youtublur popup shortcut list: switch blur and solid, adjust blur strength, open youtublur" width="2560" height="1324" loading="lazy">
+        <img class="shot" src="images/shortcuts.webp" alt="The youtublur popup shortcut list: switch blur and solid, adjust blur strength, open youtublur" width="960" height="496" loading="lazy">
         <div class="body"><h3>Shortcuts</h3><p>Toggle and adjust from the keyboard while you watch.</p></div>
       </div>
     </div>
@@ -156,6 +192,67 @@
 <script>
   const io = new IntersectionObserver((es)=>{ for (const e of es){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } } }, {threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+<script id="demo-script">
+  (function(){
+    const demo = document.getElementById('demo');
+    const frame = document.getElementById('demoFrame');
+    const before = document.getElementById('demoBefore');
+    const handle = document.getElementById('demoHandle');
+    const img = document.getElementById('demoImg');
+    const buttons = demo.querySelectorAll('.demo-modes button');
+    const MODES = {
+      blur: { src: 'images/hero-blur.webp', alt: img.alt },
+      solid: { src: 'images/solid-color.webp', alt: 'YouTube theater mode with the empty margins filled with a solid light gray' }
+    };
+    const MIN = 2, MAX = 98, STEP = 2, BIG_STEP = 10;
+    let percent = 50;
+
+    function setSplit(next){
+      percent = Math.max(MIN, Math.min(MAX, next));
+      before.style.clipPath = 'inset(0 ' + (100 - percent) + '% 0 0)';
+      handle.style.left = percent + '%';
+      handle.setAttribute('aria-valuenow', String(Math.round(percent)));
+      handle.setAttribute('aria-valuetext', Math.round(percent) + '% youtublur off');
+    }
+    function splitFromPointer(clientX){
+      const r = frame.getBoundingClientRect();
+      setSplit((clientX - r.left) / r.width * 100);
+    }
+    function setMode(mode){
+      img.src = MODES[mode].src;
+      img.alt = MODES[mode].alt;
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    }
+
+    let dragging = false;
+    frame.addEventListener('pointerdown', e => {
+      dragging = true;
+      if (frame.setPointerCapture) frame.setPointerCapture(e.pointerId);
+      splitFromPointer(e.clientX);
+    });
+    frame.addEventListener('pointermove', e => { if (dragging) splitFromPointer(e.clientX); });
+    frame.addEventListener('pointerup', () => { dragging = false; });
+    frame.addEventListener('pointercancel', () => { dragging = false; });
+
+    const KEY_DELTAS = { ArrowLeft: -STEP, ArrowDown: -STEP, ArrowRight: STEP, ArrowUp: STEP, PageDown: -BIG_STEP, PageUp: BIG_STEP };
+    handle.addEventListener('keydown', e => {
+      if (e.key === 'Home') { setSplit(MIN); }
+      else if (e.key === 'End') { setSplit(MAX); }
+      else if (e.key in KEY_DELTAS) { setSplit(percent + KEY_DELTAS[e.key]); }
+      else { return; }
+      e.preventDefault();
+    });
+    buttons.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+    setSplit(percent);
+    demo.classList.add('on');
+
+    const preloadSolid = () => { new Image().src = MODES.solid.src; };
+    if ('requestIdleCallback' in window) requestIdleCallback(preloadSolid);
+    else setTimeout(preloadSolid, 2000);
+  })();
 </script>
 </body>
 </html>
