@@ -104,22 +104,65 @@
   @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} .reveal{opacity:1; transform:none;} }
 </style>
   <meta name="google-site-verification" content="cvU86CRxEUmb9h0AiM5aUyoUPaKR-3-vFlDZ8gZ1cWc" />
+
+<link rel="stylesheet" href="vendor/sl/themes/dark.css">
+<script type="module" src="vendor/sl/shoelace-autoloader.js" data-shoelace="."></script>
+<style>
+  :root{
+    --sl-font-sans:"Segoe UI",system-ui,-apple-system,sans-serif;
+    --sl-color-primary-500:#ff7a5e; --sl-color-primary-600:#ff6a5e; --sl-color-primary-700:#f0563f;
+    --sl-border-radius-medium:12px; --sl-border-radius-large:14px;
+  }
+  sl-button.wc-btn{background:var(--grad); border-radius:999px; display:inline-block; box-shadow:0 6px 22px rgba(255,106,94,.40);}
+  sl-button.wc-btn:not(:defined){padding:12px 24px; color:#16110a; font-weight:700; font-size:15.5px;}
+  sl-button.wc-btn::part(base){background:transparent; border:none; color:#16110a; font-weight:700; font-size:16px; letter-spacing:.01em; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45); transition:transform .2s ease, box-shadow .2s ease;}
+  sl-button.wc-btn::part(base):hover{transform:translateY(-2px); box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6), 0 10px 26px rgba(255,106,94,.35);}
+  sl-button.wc-btn::part(label){padding:2px 6px;}
+  sl-card.wc-card{display:block; --border-color:var(--border); --border-radius:14px; --padding:0;}
+  sl-card.wc-card::part(base){background:var(--surface); height:100%;}
+  sl-card.wc-card::part(body){padding:16px 18px 18px;}
+  sl-card.wc-card img[slot="image"]{display:block; width:100%; height:auto;}
+  sl-card.wc-card h3{font-size:17px; margin-bottom:6px; color:var(--text);}
+  sl-card.wc-card p{color:var(--muted); font-size:14px;}
+  sl-card.wc-card{transition:transform .25s ease;}
+  sl-card.wc-card:hover{transform:translateY(-4px);}
+  sl-alert.wc-note{margin-top:22px;}
+  sl-alert.wc-note::part(base){background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--amber); border-radius:10px; color:var(--muted); font-size:15px;}
+  sl-alert.wc-note strong{color:var(--text);}
+
+  .compare-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:22px;}
+  @media (max-width:640px){ .compare-grid{grid-template-columns:1fr;} }
+  sl-card.cmp::part(base){background:var(--surface); height:100%;}
+  sl-card.cmp{--border-color:var(--border); --border-radius:14px; display:block;}
+  sl-card.cmp.hl{--border-color:var(--rose);}
+  sl-card.cmp::part(header){font-weight:800; font-size:17px; color:var(--text); padding:16px 18px 10px;}
+  sl-card.cmp::part(body){padding:6px 18px 16px;}
+  sl-card.cmp .row{padding:9px 0; border-bottom:1px solid var(--border);}
+  sl-card.cmp .row:last-child{border-bottom:none;}
+  sl-card.cmp .k{color:var(--muted); font-size:12.5px; letter-spacing:.04em; text-transform:uppercase;}
+  sl-card.cmp .v{font-size:15.5px; font-weight:600; color:var(--text);}
+  sl-card.cmp.dim .v{color:var(--muted); font-weight:400;}
+  sl-details.faq{margin-top:12px;}
+  sl-details.faq::part(base){background:var(--surface); border:1px solid var(--border); border-radius:12px; color:var(--muted);}
+  sl-details.faq::part(header){color:var(--text); font-weight:600; font-size:15.5px; padding:15px 18px;}
+  sl-details.faq::part(content){padding:0 18px 16px; font-size:14.5px; line-height:1.65;}
+</style>
 </head>
-<body>
+<body class="sl-theme-dark">
 <div class="wrap">
 
   <header>
     <img src="images/icon.png" alt="youtublur icon" width="36" height="36">
     <div class="name">youtublur</div>
     <div class="spacer"></div>
-    <a class="btn" href="https://chromewebstore.google.com/detail/youtublur/npkiobfoclnkmobjhgadnjepceofjenj">Add to Chrome</a>
+    <sl-button class="wc-btn" pill size="large" href="https://chromewebstore.google.com/detail/youtublur/npkiobfoclnkmobjhgadnjepceofjenj">Add to Chrome</sl-button>
   </header>
 
   <div class="hero">
     <h1>Theater mode,<br><span class="grad">without the void.</span></h1>
     <p>youtublur fills the empty margins beside YouTube's theater mode with a soft blur of the video itself — or a solid color you choose. No more black bars breaking the immersion.</p>
     <div class="cta-row">
-      <a class="btn" href="https://chromewebstore.google.com/detail/youtublur/npkiobfoclnkmobjhgadnjepceofjenj">Add to Chrome — it's free</a>
+      <sl-button class="wc-btn" pill size="large" href="https://chromewebstore.google.com/detail/youtublur/npkiobfoclnkmobjhgadnjepceofjenj">Add to Chrome — it's free</sl-button>
     </div>
     <div class="demo" id="demo">
       <div class="demo-frame" id="demoFrame">
@@ -144,42 +187,46 @@
   <section class="reveal">
     <h2>Looking for an ambient light extension for YouTube?</h2>
     <p>Ambient light extensions glow beautifully — but they render with WebGL, which means a heavy install and a GPU doing constant work. youtublur takes the opposite trade: a lightweight canvas blur that runs anywhere.</p>
-    <table>
-      <tr><th></th><th>youtublur</th><th>Typical ambient light extensions</th></tr>
-      <tr><td>Install size</td><td><strong>Under 100 KB</strong></td><td class="dim">~973 KB</td></tr>
-      <tr><td>Rendering</td><td><strong>Canvas 2D — no GPU required</strong></td><td class="dim">WebGL — GPU recommended</td></tr>
-      <tr><td>Data sent</td><td><strong>None</strong></td><td class="dim">Varies by product</td></tr>
-      <tr><td>Account</td><td><strong>Not required</strong></td><td class="dim">Varies by product</td></tr>
-    </table>
-    <div class="note reveal"><strong>One clarification:</strong> youtublur does not blur thumbnails or hide videos. It fills the empty space around the player in theater mode — nothing else.</div>
+    <div class="compare-grid">
+      <sl-card class="cmp hl reveal">
+        <span slot="header">youtublur</span>
+        <div class="row"><div class="k">Install size</div><div class="v">Under 100 KB</div></div>
+        <div class="row"><div class="k">Rendering</div><div class="v">Canvas 2D — no GPU required</div></div>
+        <div class="row"><div class="k">Data sent</div><div class="v">None</div></div>
+        <div class="row"><div class="k">Account</div><div class="v">Not required</div></div>
+      </sl-card>
+      <sl-card class="cmp dim reveal">
+        <span slot="header">Typical ambient light extensions</span>
+        <div class="row"><div class="k">Install size</div><div class="v">~973 KB</div></div>
+        <div class="row"><div class="k">Rendering</div><div class="v">WebGL — GPU recommended</div></div>
+        <div class="row"><div class="k">Data sent</div><div class="v">Varies by product</div></div>
+        <div class="row"><div class="k">Account</div><div class="v">Varies by product</div></div>
+      </sl-card>
+    </div>
   </section>
 
   <section class="reveal">
     <h2>Make it yours</h2>
     <p>Blur or solid color, light or dark popup theme, per your taste. Everything is adjustable from the toolbar popup, and keyboard shortcuts toggle it without reaching for the mouse.</p>
     <div class="grid">
-      <div class="card reveal">
-        <img class="shot" src="images/popup.webp" alt="The youtublur popup in its dark and light themes, with Blur selected and a blur strength slider" width="960" height="496" loading="lazy">
-        <div class="body"><h3>Popup, both themes</h3><p>Settings live one click away, in light and dark.</p></div>
-      </div>
-      <div class="card reveal">
-        <img class="shot" src="images/solid-color.webp" alt="YouTube theater mode with the empty margins filled with a solid light gray" width="1200" height="620" loading="lazy">
-        <div class="body"><h3>Or fill it with a color</h3><p>Prefer calm over glow? Fill the margins with a color you choose.</p></div>
-      </div>
-      <div class="card reveal">
-        <img class="shot" src="images/settings.webp" alt="The youtublur popup in Solid mode with margin color presets and a custom color picker" width="960" height="496" loading="lazy">
-        <div class="body"><h3>Lightweight &amp; private</h3><p>Under 100 KB total. No account, no tracking, no data sent.</p></div>
-      </div>
-      <div class="card reveal">
-        <img class="shot" src="images/shortcuts.webp" alt="The youtublur popup shortcut list: switch blur and solid, adjust blur strength, open youtublur" width="960" height="496" loading="lazy">
-        <div class="body"><h3>Shortcuts</h3><p>Toggle and adjust from the keyboard while you watch.</p></div>
-      </div>
+      <sl-card class="wc-card reveal"><img slot="image" src="images/popup.webp" alt="The youtublur popup in its dark and light themes, with Blur selected and a blur strength slider" width="960" height="496" loading="lazy"><h3>Popup, both themes</h3><p>Settings live one click away, in light and dark.</p></sl-card>
+      <sl-card class="wc-card reveal"><img slot="image" src="images/solid-color.webp" alt="YouTube theater mode with the empty margins filled with a solid light gray" width="1200" height="620" loading="lazy"><h3>Or fill it with a color</h3><p>Prefer calm over glow? Fill the margins with a color you choose.</p></sl-card>
+      <sl-card class="wc-card reveal"><img slot="image" src="images/settings.webp" alt="The youtublur popup in Solid mode with margin color presets and a custom color picker" width="960" height="496" loading="lazy"><h3>Lightweight &amp; private</h3><p>Under 100 KB total. No account, no tracking, no data sent.</p></sl-card>
+      <sl-card class="wc-card reveal"><img slot="image" src="images/shortcuts.webp" alt="The youtublur popup shortcut list: switch blur and solid, adjust blur strength, open youtublur" width="960" height="496" loading="lazy"><h3>Shortcuts</h3><p>Toggle and adjust from the keyboard while you watch.</p></sl-card>
     </div>
+  </section>
+
+  <section class="reveal">
+    <h2>Questions</h2>
+    <sl-details class="faq" summary="Does it blur thumbnails or hide videos?">No. youtublur fills the empty space around the player in theater mode — nothing else. Thumbnails and recommendations are never touched.</sl-details>
+    <sl-details class="faq" summary="Does youtublur send any data?">None. No tracking, no account, no servers to send to. Your settings stay in your browser.</sl-details>
+    <sl-details class="faq" summary="Why is it under 100 KB?">It renders the fill with Canvas 2D instead of WebGL and ships no libraries. Small is a side effect of doing one thing.</sl-details>
+    <sl-details class="faq" summary="Does it work outside theater mode?">It is made for theater mode, where the margins appear. In fullscreen the video already fills the screen, so there is nothing to fill.</sl-details>
   </section>
 
   <div class="final reveal">
     <h2>Fill the void.</h2>
-    <a class="btn" href="https://chromewebstore.google.com/detail/youtublur/npkiobfoclnkmobjhgadnjepceofjenj">Add to Chrome — it's free</a>
+    <sl-button class="wc-btn" pill size="large" href="https://chromewebstore.google.com/detail/youtublur/npkiobfoclnkmobjhgadnjepceofjenj">Add to Chrome — it's free</sl-button>
   </div>
 
   <footer>
